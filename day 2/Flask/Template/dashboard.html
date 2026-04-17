@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="sidebar">
+    <h2>💰 Expense</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/add">Add Expense</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+    <h1>Dashboard</h1>
+
+    <div class="card">
+        <h2>Total Expenses</h2>
+        <h3>₹ {{ total }}</h3>
+    </div>
+
+    <div class="card">
+        <h2>Expense List</h2>
+
+        <a href="/add">
+            <button class="btn btn-add">+ Add Expense</button>
+        </a>
+
+        <table>
+            <tr>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for e in expenses %}
+            <tr>
+                <td>₹ {{ e.amount }}</td>
+                <td>{{ e.category }}</td>
+                <td>{{ e.date }}</td>
+                <td>
+                    <a href="/edit/{{e.id}}">
+                        <button class="btn btn-edit">Edit</button>
+                    </a>
+                    <a href="/delete/{{e.id}}">
+                        <button class="btn btn-delete">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
