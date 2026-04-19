@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .options {
+            margin-left: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🧠 Quiz System</h2>
+
+    <form method="POST" action="/submit">
+
+        <label><b>Name:</b></label>
+        <input type="text" name="student" required>
+
+        {% for q in questions %}
+            <div class="question">
+                <p><b>{{ loop.index }}. {{ q.q }}</b></p>
+
+                {% set q_index = loop.index0 %}
+
+                <div class="options">
+                {% for opt in q.options %}
+                    <input type="radio" name="q{{ q_index }}" value="{{ opt[0] }}" required>
+                    {{ opt }} <br>
+                {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+    <a href="/results">📊 View All Results</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "questions": [
+    {
+      "q": "What is AI?",
+      "options": ["A. Artificial Intelligence", "B. Animal Instinct", "C. Auto Input"],
+      "answer": "A"
+    },
+    {
+      "q": "2 + 2 = ?",
+      "options": ["A. 3", "B. 4", "C. 5"],
+      "answer": "B"
+    },
+    {
+      "q": "Capital of India?",
+      "options": ["A. Mumbai", "B. Delhi", "C. Chennai"],
+      "answer": "B"
+    },
+    {
+      "q": "5 * 3 = ?",
+      "options": ["A. 15", "B. 10", "C. 20"],
+      "answer": "A"
+    },
+    {
+      "q": "Sun rises in?",
+      "options": ["A. West", "B. North", "C. East"],
+      "answer": "C"
+    },
+    {
+      "q": "Water formula?",
+      "options": ["A. CO2", "B. H2O", "C. O2"],
+      "answer": "B"
+    },
+    {
+      "q": "Largest planet?",
+      "options": ["A. Earth", "B. Mars", "C. Jupiter"],
+      "answer": "C"
+    },
+    {
+      "q": "Python is?",
+      "options": ["A. Language", "B. Snake only", "C. Game"],
+      "answer": "A"
+    },
+    {
+      "q": "10 / 2 = ?",
+      "options": ["A. 2", "B. 5", "C. 10"],
+      "answer": "B"
+    },
+    {
+      "q": "HTML stands for?",
+      "options": ["A. Hyper Text Markup Language", "B. High Text Machine Language", "C. None"],
+      "answer": "A"
+    }
+  ]
+}

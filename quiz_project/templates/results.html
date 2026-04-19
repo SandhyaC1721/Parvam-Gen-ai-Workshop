@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: red;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            background: black;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .back:hover {
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+{% if single %}
+    <h2>🎓 Result Certificate</h2>
+{% else %}
+    <h2>📊 All Student Results</h2>
+{% endif %}
+
+{% if scores %}
+    {% for s in scores %}
+        <div class="card">
+            <p><b>Name:</b> {{ s.student }}</p>
+            <p><b>Score:</b> {{ s.score }}/{{ s.total }}</p>
+
+            {% if s.result == "Pass" %}
+                <p class="pass">Result: PASS 🎉</p>
+            {% else %}
+                <p class="fail">Result: FAIL ❌</p>
+            {% endif %}
+
+            <!-- 🔴 Delete Button -->
+            <a href="/delete/{{ loop.index0 }}"
+               class="delete-btn"
+               onclick="return confirm('Are you sure you want to delete this result?')">
+               Delete
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p style="text-align:center;">No data available</p>
+{% endif %}
+
+<a href="/" class="back">⬅ Back to Quiz</a>
+
+</div>
+
+</body>
+</html>

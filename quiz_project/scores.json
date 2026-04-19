@@ -1,0 +1,22 @@
+{
+    "scores": [
+        {
+            "student": "Ram",
+            "score": 10,
+            "total": 10,
+            "result": "Pass"
+        },
+        {
+            "student": "Shiv",
+            "score": 9,
+            "total": 10,
+            "result": "Pass"
+        },
+        {
+            "student": "San",
+            "score": 10,
+            "total": 10,
+            "result": "Pass"
+        }
+    ]
+}
